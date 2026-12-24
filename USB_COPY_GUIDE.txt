@@ -1,0 +1,194 @@
+# 🚀 WasteLess Food Tracker - USB Quick Start
+
+## Before Copying to USB
+✅ Delete these folders to reduce size:
+```
+Waste/client/node_modules/
+Waste/server/node_modules/
+Waste/node_modules/
+```
+
+Command to delete (PowerShell):
+```powershell
+cd \path\to\Waste
+Remove-Item -Recurse -Force node_modules
+cd client && Remove-Item -Recurse -Force node_modules && cd ..
+cd server && Remove-Item -Recurse -Force node_modules && cd ..
+```
+
+**Reduced size:** ~500MB → ~50MB ✨
+
+---
+
+## On New Machine (After Copying from USB)
+
+### 1️⃣ Install Dependencies
+```bash
+cd Waste
+npm run install-all
+```
+⏱️ Takes 3-5 minutes
+
+### 2️⃣ Setup Environment Variables
+
+Copy `server/.env.example` to `server/.env`:
+```bash
+cd server
+cp .env.example .env
+```
+
+Edit `.env` with your settings:
+- MongoDB connection string
+- Gmail App Password
+- JWT Secret
+
+### 3️⃣ Start MongoDB
+```bash
+mongod
+```
+(Keep this terminal running)
+
+### 4️⃣ Start the Application
+```bash
+npm start
+```
+
+✅ App will open at:
+- **Frontend:** http://localhost:5173
+- **Backend:** http://localhost:5000
+
+---
+
+## 📋 Checklist Before USB Copy
+
+- [ ] `npm run install-all` completed successfully
+- [ ] All dependencies are listed in package.json files
+- [ ] `.env` file is NOT included (security)
+- [ ] `node_modules/` folders are deleted
+- [ ] `.gitignore` file exists
+- [ ] `SETUP_GUIDE.md` is included
+- [ ] `server/.env.example` is included
+
+---
+
+## 🔑 Key Files to Protect
+
+⚠️ **DO NOT** include in USB:
+- `server/.env` (contains credentials)
+- `node_modules/` folders
+
+✅ **ALWAYS keep safe**:
+- `server/.env.example` (shows what variables are needed)
+- All source code files (`src/`, `routes/`, `models/`, `utils/`)
+
+---
+
+## 📦 Expected Project Structure on USB
+
+```
+Waste/ (~50MB)
+├── package.json
+├── SETUP_GUIDE.md
+├── .gitignore
+│
+├── client/ (~30MB)
+│   ├── package.json
+│   ├── vite.config.js
+│   ├── public/
+│   ├── src/
+│   └── (NO node_modules/)
+│
+├── server/ (~20MB)
+│   ├── package.json
+│   ├── .env.example
+│   ├── index.js
+│   ├── models/
+│   ├── routes/
+│   ├── middleware/
+│   ├── cron/
+│   ├── utils/
+│   └── (NO node_modules/)
+```
+
+---
+
+## ⚙️ System Requirements
+
+**Minimum:**
+- Node.js v14+
+- 4GB RAM
+- 5GB free disk space
+- MongoDB (local or cloud)
+
+**Internet needed for:**
+- npm package downloads
+- Tesseract.js model download (first run, ~100MB)
+- MongoDB Atlas (if using cloud)
+
+---
+
+## 🆘 Common Issues After USB Copy
+
+### Issue: `npm: command not found`
+**Fix:** Install Node.js from https://nodejs.org/
+
+### Issue: `Cannot find module`
+**Fix:** Run `npm run install-all` again
+
+### Issue: MongoDB connection error
+**Fix:** 
+1. Install MongoDB Community Edition
+2. Run `mongod` in separate terminal
+
+### Issue: Port 5000 already in use
+**Fix:** Change PORT in `.env` or kill process using port
+
+---
+
+## 📱 First Time Setup Walkthrough
+
+1. **Copy folder from USB**
+2. **Open PowerShell in Waste folder**
+3. **Run:**
+   ```bash
+   npm run install-all
+   ```
+4. **Create `server/.env`** (copy from `.env.example` and fill values)
+5. **Start MongoDB:**
+   ```bash
+   mongod
+   ```
+6. **In another terminal, from Waste folder:**
+   ```bash
+   npm start
+   ```
+7. **Browser opens → Register → Login → Start tracking!**
+
+---
+
+## 🎯 All Features Ready to Use
+
+✅ Smart inventory with auto-expiry calculation
+✅ OCR receipt scanning
+✅ 15 smart categories with auto-detection
+✅ Real-time filtering (search, category, status)
+✅ Email alerts for expiring items
+✅ Analytics dashboard (weekly/monthly/yearly)
+✅ User profiles and categories
+✅ Admin panel (for admin users)
+✅ Usage/waste tracking history
+
+---
+
+## 📚 Documentation Files
+
+1. **README.md** - Project overview
+2. **SETUP_GUIDE.md** - Detailed setup & features
+3. **.env.example** - Environment variables template
+4. **USB_COPY_GUIDE.txt** - This file
+
+---
+
+**Questions?** Check `SETUP_GUIDE.md` for detailed instructions.
+
+**Ready to reduce waste!** 🌱
